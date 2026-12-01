@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PowerBiAgent.Core\PowerBiAgent.Core.csproj" />
+    <ProjectReference Include="..\PowerBiAgent.Tools\PowerBiAgent.Tools.csproj" />
+    <ProjectReference Include="..\PowerBiAgent.Workflows\PowerBiAgent.Workflows.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

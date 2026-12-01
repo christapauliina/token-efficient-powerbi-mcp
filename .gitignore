@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.usersecrets.json
+# .NET build output
+bin/
+obj/
+out/
+artifacts/
+*.dll
+*.exe
+*.pdb
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+# Test results & coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Logs & temporary outputs
+*.log
