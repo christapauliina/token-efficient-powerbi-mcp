@@ -10,7 +10,9 @@ namespace PowerBiAgent.Workflows;
 /// <summary>
 /// Phase 1 Workflow: Answers natural language questions about a Power BI semantic model
 /// by generating DAX, executing it via the thin read-only DaxQueryTool facade,
-/// and self-correcting if Power BI returns a DAX error.
+/// and self-correcting if Power BI returns a DAX error. 
+/// Intentionally stateless (no conversation memory): every question runs independently
+/// to keep input token costs flat and prevent context bloat.
 /// </summary>
 public sealed class NaturalLanguageQueryWorkflow
 {
