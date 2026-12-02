@@ -4,7 +4,7 @@
 
 A modular .NET agent that queries, audits and safely evolves Power BI semantic models (`.pbix`) through the **Power BI Modeling MCP** server. It is built with production principles: read-only by default, verifiable numbers, hard cost caps, and measured token usage.
 
-> **Headline result (Phase 1 target):** the naive MCP approach used **95,544 tokens** for one question on `Penguins.pbix`. This project measures the optimized agent against that baseline. 
+> Headline result (Phase 1 measured): on Penguins.pbix, the naive Power BI MCP setup used 12,631 tokens for a plain greeting and 95,544 tokens for a single data question. This optimized architecture brings those down to 393 tokens (-96.9%) and 2,228 tokens (-97.7%, 43× fewer).
 
 ## Why
 
@@ -39,8 +39,8 @@ Each phase builds on the same core without rewrites.
 
 | Phase | Workflow | Mode | Status |
 |---|---|---|---|
-| 0 | **Foundation**: McpClient, Schema Extractor, UsageTracker, BudgetGuard, model tiering | Read | Planned |
-| 1 | **Natural language → verified DAX** with self-correction loop (max 3 attempts, max 30 rows) | Read | Planned |
+| 0 | **Foundation**: Foundation: PowerBiMCPSession, SchemaExtractor, ModelSnapshot, ClientFactory (model tiering) | Read | Done |
+| 1 | **Natural language** → verified DAX with self-correction loop (max 3 attempts, max 30 rows, 15s timeout) | Read | Done |
 | 2 | **Model health & relationship audit**: C# rules (0 tokens) + LLM analyst (1–2 calls), `AuditReport` | Read | Planned |
 | 3 | **BI guideline compliance** (policy grounding / light RAG, rubric-based) | Read | Planned |
 | 4 | **Safe refactoring**: Plan → Baseline → Approve (HITL) → Execute → Verify (regression) | Write + HITL | Planned |
@@ -71,53 +71,54 @@ Baseline DAX measures are run before the change, the exact change list requires 
 Detects heavy DAX patterns (whole-table `FILTER`, needless iterators, high-cardinality columns, aggregation opportunities) and measures query times before and after optimization.
 
 ## Benchmark (Phase 1)
+Measured on the same `Penguins.pbix` model against the naive Power BI MCP baseline ([Demo 08 in `ai-configuration-examples`](https://github.com/christapauliina/ai-configuration-examples/tree/master/08-AgentWithExternalMCP)). Single runs meant to illustrate the architectural difference, not formal benchmarks.
+| Prompt | Naive MCP (all 21 raw tools) | Optimized Agent (Phase 1) | Savings |
+|---|---:|---:|---:|
+| `"Hello!"` | **12,631 tokens** | **393 tokens** (In: 352, Out: 41) | **-96.9% (32× fewer)** |
+| `"What kind of data is in my Power BI report?"` | **95,544 tokens** (6 tool calls) | **2,228 tokens** (In: 1,523, Out: 705, 1 DAX call) | **-97.7% (43× fewer)** |
+### Where the savings come from
+1. **Zero-token schema extraction:** C# calls `connection_operations`, `table_operations`, `column_operations`, `measure_operations`, and `relationship_operations` directly via MCP and prunes the JSON into a ~65-token `ModelSnapshot`.
+2. **Thin tool facade (`DaxQueryTool`):** The LLM sees one ~60-token `run_dax_query` tool instead of 21 raw MCP mega-tools (~12,500 tokens sent on every round-trip).
+3. **Embedded CSV extraction:** `PowerBiMCPSession` unwraps `EmbeddedResourceBlock` responses into pure CSV instead of forwarding bulky MCP JSON metadata envelopes.
+4. **Stateless by design:** Each question runs independently with clean context so input tokens stay flat across turns
 
-Same question, same model (`Penguins.pbix`):
-
-| Approach | Input tokens | Output tokens | Total | LLM calls | Correct |
-|---|---|---|---|---|---|
-| Naive MCP (raw tool list) | — | — | **95,544** | — | — |
-| Optimized agent (this repo) | — | — | _TBD_ | _TBD_ | _TBD_ |
-
-## Project structure
-
-```text
 token-efficient-powerbi-mcp/
 ├── README.md
-├── .env.example                 # ENDPOINT, API_KEY, MODEL, POWERBI_MCP_PATH
+├── .env.example                 # ENDPOINT, API_KEY, MODEL, FAST_MODEL, POWERBI_MCP_PATH
 ├── PowerBiAgent.sln
-├── samples/
-│   ├── Penguins.pbix
-│   └── company-bi-guidelines.md
+├── mcp-tool-schemas.txt         # Reference dump of the 21 raw Power BI MCP schemas (6,310 lines)
 ├── src/
-│   ├── PowerBiAgent.Core/       # McpClient, SchemaExtractor, UsageTracker, BudgetGuard, ClientFactory
-│   ├── PowerBiAgent.Tools/      # Thin AIFunction wrappers (DaxQueryTool, later WriteTools + HITL)
-│   ├── PowerBiAgent.Workflows/
-│   │   ├── NaturalLanguageQuery/
-│   │   ├── SchemaAudit/
-│   │   ├── GuidelineCompliance/
-│   │   ├── SafeRefactoring/
-│   │   └── PerformanceTuning/
-│   └── PowerBiAgent.Cli/        # Menu-driven console UI
-└── tests/
-    └── PowerBiAgent.Tests/      # Unit tests + golden NL→DAX evals
-```
+│   ├── PowerBiAgent.Core/       # ClientFactory, PowerBiMCPSession, ModelSnapshot, SchemaExtractor
+│   ├── PowerBiAgent.Tools/      # Thin AIFunction facades (DaxQueryTool; later WriteTools + HITL)
+│   ├── PowerBiAgent.Workflows/  # NaturalLanguageQueryWorkflow (later Audit, Compliance, Refactoring, Perf)
+│   └── PowerBiAgent.Cli/        # Program.cs, ConsolePrinter.cs, Commands/NaturalLanguageQueryCommand.cs
+└── tests/                       # Planned: unit tests + golden NL->DAX evals
 
 ## Getting started
-
-
-Requirements: .NET 10 SDK, Power BI Desktop with the Power BI Modeling MCP, an LLM endpoint.
-
+### Prerequisites
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [Power BI Desktop](https://powerbi.microsoft.com/desktop/) with a `.pbix` report open (e.g., `Penguins.pbix`)
+- [Power BI Modeling MCP server](https://github.com/microsoft/powerbi-modeling-mcp/releases)
+- An Azure OpenAI / Microsoft Foundry or OpenAI-compatible v1 endpoint (`/openai/v1/`)
+### Configure & run
+```powershell
+git clone https://github.com/christapauliina/token-efficient-powerbi-mcp.git
+cd token-efficient-powerbi-mcp
+copy .env.example .env   # Fill in ENDPOINT, API_KEY, MODEL, and POWERBI_MCP_PATH
+```
+Open your `.pbix` file in Power BI Desktop, then run:
+```powershell
+dotnet run --project src/PowerBiAgent.Cli
+```
 ## Concepts you will learn here
-Context hydration · Payload pruning · MCP as an integration layer · Tool Facade pattern · Deterministic verifier & self-correction loop · Iteration/token guardrails · Hybrid rule engine + LLM · Structured outputs · Policy grounding · Human-in-the-loop · Automated regression verification · Multi-agent specialization.
-
+Context hydration · Payload pruning · MCP as an integration layer · Tool Facade pattern · Deterministic verifier & self-correction loop · Iteration/timeout/row guardrails · Hybrid rule engine + LLM · Structured outputs · Policy grounding · Human-in-the-loop · Automated regression verification · Multi-agent specialization.
 ## Roadmap
-- [ ] Phase 0 Foundation
-- [ ] Phase 1 NL → verified DAX + benchmark
-- [ ] Phase 2 Model audit
+- [x] Phase 0 Foundation (`PowerBiMCPSession`, `SchemaExtractor`, `ModelSnapshot`, `ClientFactory`)
+- [x] Phase 1 NL → verified DAX + benchmark (`95,544 → 2,228 tokens`)
+- [ ] Phase 2 Model audit (deterministic C# rules + LLM impact analysis)
 - [ ] Phase 3 Guideline compliance
-- [ ] Phase 4 Safe refactoring
-- [ ] Phase 5 Performance tuning
+- [ ] Phase 4 Safe refactoring (HITL + `transaction_operations` rollback + regression tests)
+- [ ] Phase 5 Performance tuning (Query Folding / DirectQuery / DAX before-after benchmarks)
 
 ## License
 MIT
