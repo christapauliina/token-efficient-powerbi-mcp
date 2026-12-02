@@ -1,0 +1,6310 @@
+Power BI Modeling MCP - 21 tools
+============================================================
+- database_operations: Perform database-level operations on semantic models hosted in Power BI Desktop or Fabric service, or loaded offline from TMDL/BIM. Use List to enumerate databases and retrieve their names, IDs, compatibility levels, states, and processing timestamps. Supported operations: Help, Create, Update, List, ImportFromTmdlFolder, ExportToTmdlFolder, ImportFromBimFile, ExportToBimFile, ExportTMDL (YAML-like format), ExportTMSL (JSON script format), DeployToFabric. Use the Operation parameter to specify which operation to perform.
+- trace_operations: Perform trace operations on semantic models to capture and analyze Analysis Services events. Supported operations: Help, Start, Stop, Pause, Resume, Clear, Get, List, Fetch, ExportJSON. Use the Operation parameter to specify which operation to perform.
+- named_expression_operations: Perform operations on semantic model named expressions and Power Query parameters. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, CreateParameter, UpdateParameter, ExportTMDL. For Create, Update, CreateParameter, and UpdateParameter operations, provide Definitions. For Delete, Get, and ExportTMDL operations, provide References. For Rename, provide RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+- measure_operations: Perform operations on semantic model measures. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, Move, ExportTMDL. For Create and Update use Definitions. For Delete, Get, List, and ExportTMDL use References. For Rename use RenameDefinitions. For Move use MoveDefinitions. To move measures between tables, use the Move operation. Update operation cannot change table assignment; use Move instead. Batch options allow control over transaction behavior and error handling.
+- object_translation_operations: Perform operations on object translations within semantic model cultures. Supported operations: Help, Create, Update, Delete, Get, List. Use the Operation parameter to specify which operation to perform. Supported object types: Model, Table, Measure, Column, Hierarchy, Level, KPI.
+- dax_query_operations: Perform DAX query operations on semantic models. Supported operations: Help, Execute, Validate, ClearCache. Use the Operation parameter to specify which operation to perform.
+- perspective_operations: Perform operations on semantic model perspectives, perspective tables, perspective columns, perspective measures, and perspective hierarchies. Supported operations: Help, List, Get, Create, Update, Delete, Rename, ListTables, GetTables, AddTables, UpdateTables, RemoveTables, ListColumns, GetColumns, AddColumns, RemoveColumns, ListMeasures, GetMeasures, AddMeasures, RemoveMeasures, ListHierarchies, GetHierarchies, AddHierarchies, RemoveHierarchies, ExportTMDL. Use the Operation parameter to specify which operation to perform. PerspectiveName is required for all operations except List.
+- column_operations: Perform operations on semantic model columns. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. For Create and Update use Definitions, for Delete, Get, List, and ExportTMDL use References, and for Rename use RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+- user_hierarchy_operations: Perform operations on semantic model user hierarchies. All operations support both single and multiple items via list properties. Supported operations: Help, List, Get, Create, Update, Delete, Rename, GetColumns, AddLevels, RemoveLevels, UpdateLevels, RenameLevels, ReorderLevels, ExportTMDL. For Create, Update, Delete, Get, Rename, and level operations, provide a list of definitions or references even for single items. Batch options allow control over transaction behavior and error handling.
+- calculation_group_operations: Perform operations on semantic model calculation groups and calculation items. Supports batch operations for creating, updating, deleting, getting, and renaming multiple groups and items at once. Supported operations: Help, CreateGroup, UpdateGroup, DeleteGroup, GetGroup, ListGroups, RenameGroup, CreateItems, UpdateItems, DeleteItems, GetItems, ListItems, RenameItems, ReorderItems, ExportTMDL. Use the Operation parameter to specify which operation to perform.
+- security_role_operations: Perform operations on semantic model security roles and table permissions. All CRUD operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, CreatePermissions, UpdatePermissions, DeletePermissions, GetPermissions, ListPermissions, GetEffectivePermissions, ExportTMDL, ExportTMSL. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. Batch options allow control over transaction behavior and error handling.
+- table_operations: Perform operations on semantic model tables. All operations support both single and multiple items via list properties. Supported operations: Help, Create, CreateFieldParameter, Update, Delete, Get, List, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, MarkAsDateTable, GetSchema, ExportTMDL, ExportTMSL. For Create and Update use Definitions, for Delete, Get, Refresh, GetSchema, ExportTMDL, and ExportTMSL use References, and for Rename use RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+- calendar_operations: Perform operations on semantic model calendars and their column groups. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL, CreateColumnGroups, UpdateColumnGroups, DeleteColumnGroups, GetColumnGroups, ListColumnGroups. Use the Operation parameter to specify which operation to perform. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. List and ExportTMDL work with individual items. Calendar objects define logical calendars as part of DAX Time-Intelligence support and are only supported when compatibility level is at least 1701. Batch options allow control over transaction behavior and error handling.
+- relationship_operations: Perform operations on semantic model relationships. Supported operations: Help, List, Get, Create, Update, Delete, Rename, Activate, Deactivate, Find, ExportTMDL. Use the Operation parameter to specify which operation to perform.
+- model_operations: Perform operations on semantic model. Supported operations: Help, Get, Create, Update, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, GetStats, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. ExportTMDL exports the model to TMDL format.
+- culture_operations: Perform operations on semantic model cultures. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, GetValidNames, GetValidDetails, GetDetailsByName, GetDetailsByLCID, ExportTMDL. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. List, GetValidNames, GetValidDetails, GetDetailsByName, GetDetailsByLCID, and ExportTMDL work with individual items. Batch options allow control over transaction behavior and error handling.
+- function_operations: Perform operations on semantic model functions. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. Use Definitions for Create and Update operations, and References for Delete, Get, and ExportTMDL operations.
+- query_group_operations: Perform operations on semantic model query groups. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, ExportTMDL. For Create and Update operations, provide Definitions. For Delete, Get, and ExportTMDL operations, provide References. Batch options allow control over transaction behavior and error handling.
+- transaction_operations: Perform operations on Analysis Services transactions. Supported operations: Help, Begin, Commit, Rollback, GetStatus, ListActive. Use the Operation parameter to specify which operation to perform.
+- connection_operations: Perform operations on Microsoft tabular semantic model data source connections (PowerBI Desktop, Analysis Services, Fabric). Supported operations: Help, Connect, ConnectFabric, ConnectFolder, ConnectBimFile, Disconnect, GetConnection, ListConnections, ListLocalInstances. Use the Operation parameter to specify which operation to perform.
+- partition_operations: Perform operations on semantic model partitions. Supports batch operations for Create, Update, Delete, Refresh, Rename, and Get. Use the Operation parameter to specify: Help, List, Get, Create, Update, Delete, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, ExportTMDL, ExportTMSL. For Create and Update use Definitions. For Delete and Get use References.
+
+
+
+FULL TOOL SCHEMAS
+============================================================
+=== database_operations ===
+Perform database-level operations on semantic models hosted in Power BI Desktop or Fabric service, or loaded offline from TMDL/BIM. Use List to enumerate databases and retrieve their names, IDs, compatibility levels, states, and processing timestamps. Supported operations: Help, Create, Update, List, ImportFromTmdlFolder, ExportToTmdlFolder, ImportFromBimFile, ExportToBimFile, ExportTMDL (YAML-like format), ExportTMSL (JSON script format), DeployToFabric. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted. For ImportFromTmdlFolder, ImportFromBimFile, or Create, names the new offline connection and is auto-generated if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, List, Update, ImportFromTmdlFolder, ExportToTmdlFolder, ImportFromBimFile, ExportToBimFile, DeployToFabric, Create, ExportTMDL, ExportTMSL",
+          "type": "string"
+        },
+        "updateDefinition": {
+          "description": "For Update operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "compatibilityLevel": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "collation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "language": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "annotations": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        "createDefinition": {
+          "description": "For Create operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "modelName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultDirectLakeIndexingBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxParallelismPerQuery": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "maxParallelismPerRefresh": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "isOffline": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "compatibilityLevel": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "collation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "language": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "annotations": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/properties/request/properties/updateDefinition/properties/annotations/items"
+              }
+            }
+          }
+        },
+        "tmdlFolderPath": {
+          "description": "Required for ImportFromTmdlFolder and ExportToTmdlFolder operations.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bimFilePath": {
+          "description": "Required for ImportFromBimFile and ExportToBimFile operations.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deployToFabricRequest": {
+          "description": "For DeployToFabric operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "targetConnectionString": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "targetWorkspaceName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "targetTenantName": {
+              "description": "Default: \u0027myorg\u0027",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "newDatabaseName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "includeRestricted": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "connectTimeoutSeconds": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "clearCredential": {
+              "description": "Forces fresh authentication. Default: false",
+              "type": "boolean"
+            }
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "tmslExportOptions": {
+          "description": "For ExportTMSL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tmslOperationType": {
+              "description": "Create, CreateOrReplace, Alter, Delete, Refresh",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshType": {
+              "description": "Full, ClearValues, Calculate, DataOnly, Automatic, Add, Defragment. For Refresh only",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "includeRestricted": {
+              "description": "Default: false",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "formatJson": {
+              "description": "Default: true",
+              "type": "boolean"
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== trace_operations ===
+Perform trace operations on semantic models to capture and analyze Analysis Services events. Supported operations: Help, Start, Stop, Pause, Resume, Clear, Get, List, Fetch, ExportJSON. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "description": "Help, Start, Stop, Pause, Resume, Clear, Get, List, Report, ExportJSON",
+          "type": "string"
+        },
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "events": {
+          "description": "For Start operation. Defaults: CommandBegin, CommandEnd, QueryBegin, QueryEnd, VertiPaqSEQueryBegin, VertiPaqSEQueryEnd, VertiPaqSEQueryCacheMatch, DirectQueryBegin, DirectQueryEnd, ExecutionMetrics, Error.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "filterCurrentSessionOnly": {
+          "description": "Default: true. False captures all sessions.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "clearAfterFetch": {
+          "description": "For Fetch and ExportJSON operations. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filePath": {
+          "description": "For ExportJSON operation, required.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "description": "For Fetch operation. Default: EventClassName, EventSubclassName, StartTime.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== named_expression_operations ===
+Perform operations on semantic model named expressions and Power Query parameters. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, CreateParameter, UpdateParameter, ExportTMDL. For Create, Update, CreateParameter, and UpdateParameter operations, provide Definitions. For Delete, Get, and ExportTMDL operations, provide References. For Rename, provide RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, CreateParameter, UpdateParameter, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create, Update, CreateParameter, and UpdateParameter operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "description": "M for PowerQuery, DAX for calculations",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "queryGroupName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "errorMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== measure_operations ===
+Perform operations on semantic model measures. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, Move, ExportTMDL. For Create and Update use Definitions. For Delete, Get, List, and ExportTMDL use References. For Rename use RenameDefinitions. For Move use MoveDefinitions. To move measures between tables, use the Move operation. Update operation cannot change table assignment; use Move instead. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, Move, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formatString": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isSimpleMeasure": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "displayFolder": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataCategory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kpi": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "detailRowsExpression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formatStringExpression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "errorMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "structureModifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "tableName": {
+                "description": "Optional if measure name is unique",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tableNames": {
+              "description": "Matches any specified table",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "displayFolders": {
+              "description": "Case-insensitive, matches any specified folder",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "shouldCascadeDelete": {
+          "description": "For Delete operation. Default: true.",
+          "type": "boolean"
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "description": "Optional if measure name is unique",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "moveDefinitions": {
+          "description": "For Move operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "currentTableName": {
+                "description": "Optional if measure name is unique",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "destinationTableName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "destinationTableName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== object_translation_operations ===
+Perform operations on object translations within semantic model cultures. Supported operations: Help, Create, Update, Delete, Get, List. Use the Operation parameter to specify which operation to perform. Supported object types: Model, Table, Measure, Column, Hierarchy, Level, KPI.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createCultureIfNotExists": {
+                "type": "boolean"
+              },
+              "cultureName": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "modelName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "measureName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columnName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hierarchyName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "levelName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cultureName",
+              "property",
+              "objectType"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete and Get operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "cultureName": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "modelName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "measureName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columnName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hierarchyName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "levelName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "cultureName",
+              "property",
+              "objectType"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "cultureName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== dax_query_operations ===
+Perform DAX query operations on semantic models. Supported operations: Help, Execute, Validate, ClearCache. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "description": "Help, Execute, Validate, ClearCache",
+          "type": "string"
+        },
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "description": "DAX query text for Execute and Validate operations.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeoutSeconds": {
+          "description": "Default: 200 seconds for Execute, 10 seconds for Validate.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "maxRows": {
+          "description": "Execute only. Maximum number of rows to return (default 1000; limit of 100000).",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "getExecutionMetrics": {
+          "description": "Execute only. Captures query execution metrics when true. Default: false.",
+          "type": "boolean"
+        },
+        "executionMetricsOnly": {
+          "description": "When true with GetExecutionMetrics, omits row data but reads all rows for accurate timing. Default: false.",
+          "type": "boolean"
+        },
+        "impersonation": {
+          "description": "Execute only. Optional impersonation options for query execution.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "roles": {
+              "description": "Security role names to apply via the Roles connection string property.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "userPrincipalName": {
+              "description": "User principal name to impersonate via the EffectiveUserName connection string property.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "resultMode": {
+          "description": "Execute only. Selects how results are returned: \u0027Resource\u0027 (default, embedded resource) or \u0027Inline\u0027(JSON text) \u2014 best for clients that don\u0027t support MCP resources.",
+          "type": "string",
+          "enum": [
+            "Resource",
+            "Inline"
+          ]
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== perspective_operations ===
+Perform operations on semantic model perspectives, perspective tables, perspective columns, perspective measures, and perspective hierarchies. Supported operations: Help, List, Get, Create, Update, Delete, Rename, ListTables, GetTables, AddTables, UpdateTables, RemoveTables, ListColumns, GetColumns, AddColumns, RemoveColumns, ListMeasures, GetMeasures, AddMeasures, RemoveMeasures, ListHierarchies, GetHierarchies, AddHierarchies, RemoveHierarchies, ExportTMDL. Use the Operation parameter to specify which operation to perform. PerspectiveName is required for all operations except List.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, List, Get, Create, Update, Delete, Rename, ListTables, GetTables, AddTables, UpdateTables, RemoveTables, ListColumns, GetColumns, AddColumns, RemoveColumns, ListMeasures, GetMeasures, AddMeasures, RemoveMeasures, ListHierarchies, GetHierarchies, AddHierarchies, RemoveHierarchies, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For ListTables, ListColumns, ListMeasures, and ListHierarchies operations.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "perspectiveName": {
+              "type": "string"
+            },
+            "tableName": {
+              "description": "Required for ListColumns, ListMeasures, ListHierarchies",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "perspectiveName"
+          ]
+        },
+        "perspectiveName": {
+          "description": "For AddTables, UpdateTables, RemoveTables, AddColumns, RemoveColumns, AddMeasures, RemoveMeasures, AddHierarchies, RemoveHierarchies, and related Get operations.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tables": {
+          "description": "For AddTables, UpdateTables, RemoveTables, and GetTables operations. Remove and Get require only TableName.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                }
+              },
+              "includeAll": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "columns": {
+          "description": "For AddColumns, RemoveColumns, and GetColumns operations. Remove and Get require only TableName and ColumnName.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columnName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                }
+              }
+            }
+          }
+        },
+        "measures": {
+          "description": "For AddMeasures, RemoveMeasures, and GetMeasures operations. Remove and Get require only TableName and MeasureName.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "measureName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                }
+              }
+            }
+          }
+        },
+        "hierarchies": {
+          "description": "For AddHierarchies, RemoveHierarchies, and GetHierarchies operations. Remove and Get require only TableName and HierarchyName.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hierarchyName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                }
+              }
+            }
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== column_operations ===
+Perform operations on semantic model columns. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. For Create and Update use Definitions, for Delete, Get, List, and ExportTMDL use References, and for Rename use RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataCategory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formatString": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summarizeBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "defaultLabel": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "defaultImage": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isUnique": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isKey": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isNullable": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "displayFolder": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sortByColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceProviderType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isAvailableInMDX": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "stringIndexingBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fullTextIndexingBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "alignment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableDetailPosition": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "alternateOf": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "baseTable": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "baseColumn": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "summarization": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "annotations": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                    }
+                  }
+                }
+              },
+              "expressionContext": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "groupByColumns": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tableName",
+              "name"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tableNames": {
+              "description": "Matches any specified table",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "displayFolders": {
+              "description": "Case-insensitive, matches any specified folder",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "shouldCascadeDelete": {
+          "description": "Whether dependent objects should be deleted when deleting a column. Default: true.",
+          "type": "boolean"
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tableName",
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== user_hierarchy_operations ===
+Perform operations on semantic model user hierarchies. All operations support both single and multiple items via list properties. Supported operations: Help, List, Get, Create, Update, Delete, Rename, GetColumns, AddLevels, RemoveLevels, UpdateLevels, RenameLevels, ReorderLevels, ExportTMDL. For Create, Update, Delete, Get, Rename, and level operations, provide a list of definitions or references even for single items. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, List, Get, Create, Update, Delete, Rename, GetColumns, AddLevels, RemoveLevels, UpdateLevels, RenameLevels, ReorderLevels, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "levels": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ordinal": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "columnName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lineageTag": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceLineageTag": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "annotations": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value"
+                        ]
+                      }
+                    },
+                    "extendedProperties": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "displayFolder": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hideMembers": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/levels/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/levels/items/properties/extendedProperties/items"
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Get and Delete operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "hierarchyName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tableName",
+              "hierarchyName"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tableName",
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "levelDefinitions": {
+          "description": "For AddLevels and UpdateLevels operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "columnName": {
+                "description": "Required for create, optional for update",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ordinal": {
+                "description": "0-based",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "description": "null=skip, empty=clear, values=set/replace",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/levels/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "description": "null=skip, empty=clear, values=set/replace",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/levels/items/properties/extendedProperties/items"
+                }
+              },
+              "tableName": {
+                "type": "string"
+              },
+              "hierarchyName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "tableName",
+              "hierarchyName"
+            ]
+          }
+        },
+        "levelReferences": {
+          "description": "For RemoveLevels operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "levelName": {
+                "type": "string"
+              },
+              "tableName": {
+                "type": "string"
+              },
+              "hierarchyName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "levelName",
+              "tableName",
+              "hierarchyName"
+            ]
+          }
+        },
+        "levelRenameDefinitions": {
+          "description": "For RenameLevels operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentLevelName": {
+                "type": "string"
+              },
+              "newLevelName": {
+                "type": "string"
+              },
+              "tableName": {
+                "type": "string"
+              },
+              "hierarchyName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentLevelName",
+              "newLevelName",
+              "tableName",
+              "hierarchyName"
+            ]
+          }
+        },
+        "reorderLevelsDefinitions": {
+          "description": "For ReorderLevels operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "levelNamesInOrder": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tableName": {
+                "type": "string"
+              },
+              "hierarchyName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "levelNamesInOrder",
+              "tableName",
+              "hierarchyName"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tableNames": {
+              "description": "Matches any specified table",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "displayFolders": {
+              "description": "Case-insensitive, matches any specified folder",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "shouldCascadeDelete": {
+          "description": "For Delete operation. Default: false.",
+          "type": "boolean"
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== calculation_group_operations ===
+Perform operations on semantic model calculation groups and calculation items. Supports batch operations for creating, updating, deleting, getting, and renaming multiple groups and items at once. Supported operations: Help, CreateGroup, UpdateGroup, DeleteGroup, GetGroup, ListGroups, RenameGroup, CreateItems, UpdateItems, DeleteItems, GetItems, ListItems, RenameItems, ReorderItems, ExportTMDL. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, CreateGroup, UpdateGroup, DeleteGroup, GetGroup, ListGroups, RenameGroup, CreateItems, UpdateItems, DeleteItems, GetItems, ListItems, RenameItems, ReorderItems, ExportTMDL",
+          "type": "string"
+        },
+        "groupDefinitions": {
+          "description": "For CreateGroup and UpdateGroup operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "calculationItems": {
+                "description": "Only used during Create",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "calculationGroupName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "expression": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ordinal": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "formatStringExpression": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "annotations": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "precedence": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "multipleOrEmptySelectionExpression": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "expression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formatStringExpression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "errorMessage": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "modifiedTime": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                }
+              },
+              "noSelectionExpression": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "expression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formatStringExpression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "errorMessage": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "modifiedTime": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                }
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/groupDefinitions/items/properties/calculationItems/items/properties/annotations/items"
+                }
+              }
+            }
+          }
+        },
+        "groupReferences": {
+          "description": "For DeleteGroup and GetGroup operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameGroupDefinitions": {
+          "description": "For RenameGroup operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "itemDefinitions": {
+          "description": "For CreateItems and UpdateItems operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/properties/request/properties/groupDefinitions/items/properties/calculationItems/items"
+          }
+        },
+        "itemReferences": {
+          "description": "For DeleteItems and GetItems operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "calculationGroupName": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calculationGroupName",
+              "name"
+            ]
+          }
+        },
+        "renameItemsDefinitions": {
+          "description": "For RenameItems operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "calculationGroupName": {
+                "type": "string"
+              },
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calculationGroupName",
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "reorderDefinitions": {
+          "description": "For ReorderItems operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "calculationGroupName": {
+                "type": "string"
+              },
+              "itemNamesInOrder": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "calculationGroupName",
+              "itemNamesInOrder"
+            ]
+          }
+        },
+        "itemFilter": {
+          "description": "For ListItems operation. CalculationGroupName is a required property of ItemFilter.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "calculationGroupName": {
+              "description": "Name of the calculation group",
+              "type": "string"
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "calculationGroupName"
+          ]
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== security_role_operations ===
+Perform operations on semantic model security roles and table permissions. All CRUD operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, CreatePermissions, UpdatePermissions, DeletePermissions, GetPermissions, ListPermissions, GetEffectivePermissions, ExportTMDL, ExportTMSL. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, CreatePermissions, UpdatePermissions, DeletePermissions, GetPermissions, ListPermissions, GetEffectivePermissions, ExportTMDL, ExportTMSL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modelPermission": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete and Get operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "permissionDefinitions": {
+          "description": "For CreatePermissions and UpdatePermissions operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "roleName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "filterExpression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metadataPermission": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                }
+              },
+              "columnPermissions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "columnName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "metadataPermission": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "annotations": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "$ref": "#/properties/request/properties/definitions/items/properties/annotations/items"
+                      }
+                    },
+                    "extendedProperties": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "$ref": "#/properties/request/properties/definitions/items/properties/extendedProperties/items"
+                      }
+                    }
+                  },
+                  "required": [
+                    "columnName"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "permissionReferences": {
+          "description": "For DeletePermissions and GetPermissions operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "roleName": {
+                "type": "string"
+              },
+              "tableName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roleName",
+              "tableName"
+            ]
+          }
+        },
+        "permissionFilter": {
+          "description": "For ListPermissions operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "roleName": {
+              "type": "string"
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "roleName"
+          ]
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "tmslExportOptions": {
+          "description": "For ExportTMSL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tmslOperationType": {
+              "description": "Create, CreateOrReplace, Alter, Delete, Refresh",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshType": {
+              "description": "Full, ClearValues, Calculate, DataOnly, Automatic, Add, Defragment. For Refresh only",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "includeRestricted": {
+              "description": "Default: false",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "formatJson": {
+              "description": "Default: true",
+              "type": "boolean"
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== table_operations ===
+Perform operations on semantic model tables. All operations support both single and multiple items via list properties. Supported operations: Help, Create, CreateFieldParameter, Update, Delete, Get, List, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, MarkAsDateTable, GetSchema, ExportTMDL, ExportTMSL. For Create and Update use Definitions, for Delete, Get, Refresh, GetSchema, ExportTMDL, and ExportTMSL use References, and for Rename use RenameDefinitions. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, CreateFieldParameter, Update, Delete, Get, List, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, MarkAsDateTable, GetSchema, ExportTMDL, ExportTMSL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "daxExpression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mExpression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sqlQuery": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "entityName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "schemaName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expressionSourceName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataSourceName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "partitionName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columns": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tableName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceColumn": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "expression": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "dataType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "dataCategory": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "formatString": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "summarizeBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "defaultLabel": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "defaultImage": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "isHidden": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "isUnique": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "isKey": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "isNullable": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "displayFolder": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sortByColumn": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceProviderType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "isAvailableInMDX": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "stringIndexingBehavior": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fullTextIndexingBehavior": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "alignment": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tableDetailPosition": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "annotations": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value"
+                        ]
+                      }
+                    },
+                    "extendedProperties": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "alternateOf": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "baseTable": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "baseColumn": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "summarization": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "annotations": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/request/properties/definitions/items/properties/columns/items/properties/annotations/items"
+                          }
+                        }
+                      }
+                    },
+                    "expressionContext": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "groupByColumns": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "lineageTag": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceLineageTag": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataCategory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "showAsVariationsOnly": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isPrivate": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "alternateSourcePrecedence": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "excludeFromModelRefresh": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "directLakeIndexingBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "excludeFromAutomaticAggregations": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "refreshPolicy": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "policyType": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mode": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "rollingWindowGranularity": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "rollingWindowPeriods": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "incrementalGranularity": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "incrementalPeriods": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "incrementalPeriodsOffset": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "pollingExpression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sourceExpression": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "annotations": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "$ref": "#/properties/request/properties/definitions/items/properties/columns/items/properties/annotations/items"
+                    }
+                  },
+                  "extendedProperties": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "$ref": "#/properties/request/properties/definitions/items/properties/columns/items/properties/extendedProperties/items"
+                    }
+                  }
+                }
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "systemManaged": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/columns/items/properties/annotations/items"
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/properties/request/properties/definitions/items/properties/columns/items/properties/extendedProperties/items"
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete and Get operations; single item for RefreshWithXMLA, GetSchema, ExportTMDL, and ExportTMSL.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "tmslExportOptions": {
+          "description": "For ExportTMSL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tmslOperationType": {
+              "description": "Create, CreateOrReplace, Alter, Delete, Refresh",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshType": {
+              "description": "Full, ClearValues, Calculate, DataOnly, Automatic, Add, Defragment. For Refresh only",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "includeRestricted": {
+              "description": "Default: false",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "formatJson": {
+              "description": "Default: true",
+              "type": "boolean"
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "markAsDateTableDefinitions": {
+          "description": "For MarkAsDateTable operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "dateColumnName": {
+                "description": "Auto-detected if omitted",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "tableName"
+            ]
+          }
+        },
+        "fieldParameterDefinitions": {
+          "description": "For CreateFieldParameter operation. List of field parameter table definitions, each with Name and Fields (ordered list of column/measure references with TableName, Name, ObjectType, and optional DisplayName).",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tableName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "objectType": {
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "objectType"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "fields"
+            ]
+          }
+        },
+        "shouldCascadeDelete": {
+          "description": "For Delete operation. Default: true.",
+          "type": "boolean"
+        },
+        "refreshType": {
+          "description": "For RefreshWithAPI operation: refresh type \u2014 Automatic, Full, DataOnly, Calculate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requestId": {
+          "description": "For CheckStatusOfRefreshWithAPI operation: the request ID returned by RefreshWithAPI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== calendar_operations ===
+Perform operations on semantic model calendars and their column groups. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL, CreateColumnGroups, UpdateColumnGroups, DeleteColumnGroups, GetColumnGroups, ListColumnGroups. Use the Operation parameter to specify which operation to perform. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. List and ExportTMDL work with individual items. Calendar objects define logical calendars as part of DAX Time-Intelligence support and are only supported when compatibility level is at least 1701. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, ExportTMDL, CreateColumnGroups, UpdateColumnGroups, DeleteColumnGroups, GetColumnGroups, ListColumnGroups",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "initialColumnGroups": {
+                "description": "Only used during Create",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "calendarName": {
+                      "description": "Required for Create/Update/Delete/Get",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tableName": {
+                      "description": "The table containing the calendar",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "groupType": {
+                      "description": "TimeRelated or TimeUnitAssociation",
+                      "type": "string"
+                    },
+                    "timeUnit": {
+                      "description": "Required for TimeUnitAssociation: Year, Semester, Quarter, Month, Week, Date, or a compound form like MonthOfYear, DayOfWeek, etc.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "timeRelatedGroup": {
+                      "description": "When GroupType=\u0027TimeRelated\u0027",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "timeUnitAssociation": {
+                      "description": "When GroupType=\u0027TimeUnitAssociation\u0027",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "timeUnit": {
+                          "description": "Year, Semester, Quarter, Month, Week, Date, or a compound form like MonthOfYear, DayOfWeek, etc.",
+                          "type": "string"
+                        },
+                        "primaryColumnName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "associatedColumns": {
+                          "description": "Additional columns; must exclude PrimaryColumnName.",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "timeUnit"
+                      ]
+                    },
+                    "modifiedTime": {
+                      "description": "Read-only",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "groupType"
+                  ]
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": "string"
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "name",
+              "tableName"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete and Get operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "tableName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "tableName"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "description": "Search hint to locate calendar",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tableName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "columnGroupFilter": {
+          "description": "For ListColumnGroups operation. Contains the nested CalendarName (required) and TableName (optional). Example: { \u0022CalendarName\u0022: \u0022FiscalCalendar\u0022 }. Note: CalendarName lives inside this ColumnGroupFilter, not at the top level of the request.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "calendarName": {
+              "description": "Name of the calendar whose column groups to list",
+              "type": "string"
+            },
+            "tableName": {
+              "description": "Search hint",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "calendarName"
+          ]
+        },
+        "columnGroupDefinitions": {
+          "description": "For CreateColumnGroups, UpdateColumnGroups, DeleteColumnGroups, GetColumnGroups. Get/Update/Delete require CalendarName, GroupType, and TimeUnit for TimeUnitAssociation (e.g. Year). Reuse prior identifiers; Get returns details, ListColumnGroups discovers groups.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/properties/request/properties/definitions/items/properties/initialColumnGroups/items"
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== relationship_operations ===
+Perform operations on semantic model relationships. Supported operations: Help, List, Get, Create, Update, Delete, Rename, Activate, Deactivate, Find, ExportTMDL. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, List, Get, Create, Update, Delete, Rename, Activate, Deactivate, Find, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isActive": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "crossFilteringBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "joinOnDateBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "relyOnReferentialIntegrity": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "fromTable": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fromColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fromCardinality": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "toTable": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "toColumn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "toCardinality": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "securityFilteringBehavior": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, Activate, Deactivate, and ExportTMDL operations; TableName-only for Find operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== model_operations ===
+Perform operations on semantic model. Supported operations: Help, Get, Create, Update, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, GetStats, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. ExportTMDL exports the model to TMDL format.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Get, Create, Update, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, GetStats, Rename, ExportTMDL.",
+          "type": "string"
+        },
+        "modelName": {
+          "description": "Defaults to current model.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "newName": {
+          "description": "For Rename operation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "refreshType": {
+          "description": "For RefreshWithXMLA operations: Automatic, Full, ClearValues, Calculate, DataOnly, Defragment, Indexes. For RefreshWithAPI operations: Automatic, Full, DataOnly, Calculate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tableName": {
+          "description": "For RefreshWithAPI operation: optional table name to refresh a specific table.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requestId": {
+          "description": "For CheckStatusOfRefreshWithAPI operation: the request ID returned by RefreshWithAPI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "definition": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "compatibilityLevel": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "modelName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isOffline": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "storageLocation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultMode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultDataView": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "culture": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "collation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dataAccessOptions": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultMeasureTable": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultMeasureName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultPowerBIDataSourceVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "forceUniqueNames": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "discourageImplicitMeasures": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "dataSourceVariablesOverrideBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dataSourceDefaultMaxConnections": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "sourceQueryCulture": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mAttributes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "discourageCompositeModels": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "automaticAggregationOptions": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "directLakeBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defaultDirectLakeIndexingBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxParallelismPerQuery": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "maxParallelismPerRefresh": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "valueFilterBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "selectionExpressionBehavior": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metadataAccessPolicy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "annotations": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ]
+              }
+            },
+            "extendedProperties": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "bindingInfos": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "connectionId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "targetDataSourceReferenceName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "annotations": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "$ref": "#/properties/request/properties/definition/properties/annotations/items"
+                    }
+                  },
+                  "extendedProperties": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "$ref": "#/properties/request/properties/definition/properties/extendedProperties/items"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== culture_operations ===
+Perform operations on semantic model cultures. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, Rename, GetValidNames, GetValidDetails, GetDetailsByName, GetDetailsByLCID, ExportTMDL. For Create, Update, Delete, Get, and Rename operations, provide a list of definitions or references even for single items. List, GetValidNames, GetValidDetails, GetDetailsByName, GetDetailsByLCID, and ExportTMDL work with individual items. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, GetValidNames, GetValidDetails, GetDetailsByName, GetDetailsByLCID, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "e.g., \u0027en-US\u0027, \u0027fr-FR\u0027",
+                "type": "string"
+              },
+              "annotations": {
+                "description": "Null=skip, empty=clear, values=set",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "e.g., \u0027en-US\u0027, \u0027fr-FR\u0027",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "includeNeutralCultures": {
+          "description": "For GetValidNames operation. Default: true.",
+          "type": "boolean"
+        },
+        "includeUserCustomCultures": {
+          "description": "For GetValidNames operation. Default: false.",
+          "type": "boolean"
+        },
+        "lcid": {
+          "description": "For GetDetailsByLCID operation.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== function_operations ===
+Perform operations on semantic model functions. Supported operations: Help, Create, Update, Delete, Get, List, Rename, ExportTMDL. Use the Operation parameter to specify which operation to perform. Use Definitions for Create and Update operations, and References for Delete, Get, and ExportTMDL operations.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, Rename, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isHidden": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "lineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceLineageTag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "description": "Ready, SemanticError, SyntaxError",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "errorMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "structureModifiedTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "currentName": {
+                "type": "string"
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currentName",
+              "newName"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== query_group_operations ===
+Perform operations on semantic model query groups. All operations support both single and multiple items via list properties. Supported operations: Help, Create, Update, Delete, Get, List, ExportTMDL. For Create and Update operations, provide Definitions. For Delete, Get, and ExportTMDL operations, provide References. Batch options allow control over transaction behavior and error handling.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, Create, Update, Delete, Get, List, ExportTMDL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "Required for Update, not used for Create",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "folder": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete, Get, and ExportTMDL operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== transaction_operations ===
+Perform operations on Analysis Services transactions. Supported operations: Help, Begin, Commit, Rollback, GetStatus, ListActive. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "description": "Help, Begin, Commit, Rollback, GetStatus, ListActive",
+          "type": "string"
+        },
+        "connectionName": {
+          "description": "Required for Begin operation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transactionId": {
+          "description": "Required for Commit, Rollback, and GetStatus operations.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== connection_operations ===
+Perform operations on Microsoft tabular semantic model data source connections (PowerBI Desktop, Analysis Services, Fabric). Supported operations: Help, Connect, ConnectFabric, ConnectFolder, ConnectBimFile, Disconnect, GetConnection, ListConnections, ListLocalInstances. Use the Operation parameter to specify which operation to perform.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "description": "Help, Connect, ConnectFabric, ConnectFolder, ConnectBimFile, Disconnect, GetConnection, ListConnections, ListLocalInstances",
+          "type": "string"
+        },
+        "connectionName": {
+          "description": "Required for GetConnection. Optional for Disconnect (disconnects all if omitted). Forbidden for Connect, ConnectFabric, ConnectFolder, ConnectBimFile (auto-generated)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "connectionString": {
+          "description": "Required for Connect. Supports PowerBI Desktop, XML/A, Analysis Services",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dataSource": {
+          "description": "e.g. localhost:\u003Cport\u003E, powerbi://api.powerbi.com/v1.0/myorg/workspace, server.domain.com",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "initialCatalog": {
+          "description": "Dataset or database name",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workspaceName": {
+          "description": "Required for ConnectFabric name-based connections, exact match. Must be supplied with SemanticModelName.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "semanticModelName": {
+          "description": "Required for ConnectFabric name-based connections, exact match. Must be supplied with WorkspaceName.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workspaceId": {
+          "description": "Required for ConnectFabric ID-based connections. Must be a GUID and supplied with SemanticModelId",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "semanticModelId": {
+          "description": "Required for ConnectFabric ID-based connections. Must be a GUID and supplied with WorkspaceId",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tenantName": {
+          "description": "For ConnectFabric B2B/guest scenarios. Default: \u0027myorg\u0027",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clearCredential": {
+          "description": "Forces fresh authentication",
+          "type": "boolean"
+        },
+        "folderPath": {
+          "description": "For ConnectFolder. Must contain database.tmdl or have \u0027definition\u0027 subfolder",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bimFilePath": {
+          "description": "For ConnectBimFile. Path to .bim file",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
+=== partition_operations ===
+Perform operations on semantic model partitions. Supports batch operations for Create, Update, Delete, Refresh, Rename, and Get. Use the Operation parameter to specify: Help, List, Get, Create, Update, Delete, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, ExportTMDL, ExportTMSL. For Create and Update use Definitions. For Delete and Get use References.
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "connectionName": {
+          "description": "Uses the last connection if omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "description": "Help, List, Get, Create, Update, Delete, RefreshWithXMLA, RefreshWithAPI, CheckStatusOfRefreshWithAPI, CancelRefreshWithAPI, Rename, ExportTMDL, ExportTMSL",
+          "type": "string"
+        },
+        "definitions": {
+          "description": "For Create and Update operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tableName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "annotations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ]
+                }
+              },
+              "extendedProperties": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "queryGroupName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dataSourceName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "query": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "startDateTime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "endDateTime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "granularity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "refreshBookmark": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retainDataTillForceCalculate": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "attributes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "entityName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "schemaName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expressionSourceName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "references": {
+          "description": "For Delete and Get operations.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "name": {
+                "description": "Optional if table has only one partition",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "tableName"
+            ]
+          }
+        },
+        "renameDefinitions": {
+          "description": "For Rename operation.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "currentName": {
+                "description": "Optional if table has only one partition",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "newName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "tableName",
+              "newName"
+            ]
+          }
+        },
+        "refreshDefinitions": {
+          "description": "For RefreshWithXMLA operation. Each item can include RefreshType: Automatic, Full, ClearValues, Calculate, DataOnly, Defragment, Indexes.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tableName": {
+                "type": "string"
+              },
+              "name": {
+                "description": "Optional if table has only one partition",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "refreshType": {
+                "description": "Automatic, Full, ClearValues, Calculate, DataOnly, Defragment. Default: Automatic",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "tableName"
+            ]
+          }
+        },
+        "filter": {
+          "description": "For List operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tableName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "maxResults": {
+              "description": "Default: 200",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "tmdlExportOptions": {
+          "description": "For ExportTMDL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "serializationOptions": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "includeChildren": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeInferredDataTypes": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                },
+                "includeRestrictedInformation": {
+                  "description": "Default: false",
+                  "type": "boolean"
+                }
+              }
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "tmslExportOptions": {
+          "description": "For ExportTMSL operation.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tmslOperationType": {
+              "description": "Create, CreateOrReplace, Alter, Delete, Refresh",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "refreshType": {
+              "description": "Full, ClearValues, Calculate, DataOnly, Automatic, Add, Defragment. For Refresh only",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "includeRestricted": {
+              "description": "Default: false",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "formatJson": {
+              "description": "Default: true",
+              "type": "boolean"
+            },
+            "maxReturnCharacters": {
+              "description": "Maximum characters to return (-1=no limit, 0=don\u0027t return, \u003E0=limit). Default: 10000",
+              "type": "integer"
+            }
+          }
+        },
+        "refreshType": {
+          "description": "For RefreshWithXMLA operation: Automatic, Full, ClearValues, Calculate, DataOnly, Defragment, Indexes. For RefreshWithAPI operation: Automatic, Full, DataOnly, Calculate.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tableName": {
+          "description": "For RefreshWithAPI operation: table name containing the partition.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partitionName": {
+          "description": "For RefreshWithAPI operation: partition name to refresh.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requestId": {
+          "description": "For CheckStatusOfRefreshWithAPI operation: the request ID returned by RefreshWithAPI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "options": {
+          "description": "Batch operation options such as ContinueOnError and UseTransaction.",
+          "type": "object",
+          "properties": {
+            "continueOnError": {
+              "type": "boolean"
+            },
+            "useTransaction": {
+              "description": "Default: true",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "required": [
+    "request"
+  ]
+}
+
