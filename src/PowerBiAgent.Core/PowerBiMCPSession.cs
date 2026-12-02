@@ -70,10 +70,26 @@ public sealed class PowerBiMCPSession : IAsyncDisposable
             toolName,
             new Dictionary<string, object?> { ["request"] = request },
             cancellationToken: cancellationToken);
-        // Extract and combine all text blocks from the MCP response content.
-        return string.Join("\n", result.Content
-            .OfType<TextContentBlock>()
-            .Select(c => c.Text));
+
+        // Extract both plain text blocks (metadata ops) and embedded CSV resources (DAX ops).
+        var parts = new List<string>();
+        foreach (var block in result.Content)
+        {
+            if (block is TextContentBlock textBlock && !string.IsNullOrWhiteSpace(textBlock.Text))
+            {
+                parts.Add(textBlock.Text);
+            }
+            else if (block is EmbeddedResourceBlock { Resource: TextResourceContents textResource }
+                     && !string.IsNullOrWhiteSpace(textResource.Text))
+            {
+                parts.Add(textResource.Text);
+            }
+        }
+        if (parts.Count > 0)
+            return string.Join("\n", parts);
+        if (result.StructuredContent is not null)
+            return result.StructuredContent.Value.GetRawText();
+        return System.Text.Json.JsonSerializer.Serialize(result);
     }
 
     /// <summary>
