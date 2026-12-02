@@ -41,24 +41,40 @@ public sealed class PowerBiMCPSession : IAsyncDisposable
     }
 
     /// <summary>
-    /// Lists the available tools in the Power BI Modeling MCP server.
+    /// Calls a Power BI Modeling MCP tool directly from C# (0 LLM tokens)
+    /// using the server's required { "request": { "operation": ... } } envelope.
     /// </summary>
-    /// <returns>A list of available tools.</returns>
-    public Task<IList<McpClientTool>> ListToolsAsync() =>
-       _mcpClient.ListToolsAsync().AsTask();
-
-    /// <summary>
-    /// Calls a tool in the Power BI Modeling MCP server.
-    /// </summary>
-    /// <param name="toolName">The name of the tool to call.</param>
-    /// <param name="arguments">The arguments for the tool.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The result of the tool call.</returns>
-    public Task<CallToolResult> CallToolAsync(
+    /// <param name="toolName">The MCP tool name (e.g., "connection_operations", "dax_query_operations").</param>
+    /// <param name="operation">The operation to execute within the tool (e.g., "ListLocalInstances", "Execute").</param>
+    /// <param name="extraParameters">Optional operation-specific parameters merged into the request object.</param>
+    /// <param name="cancellationToken">Optional cancellation token for timeouts or user cancellation.</param>
+    /// <returns>The raw text/JSON payload returned by the MCP server.</returns>
+    public async Task<string> CallOperationAsync(
         string toolName,
-        IReadOnlyDictionary<string, object?>? arguments = null,
-        CancellationToken cancellationToken = default) =>
-        _mcpClient.CallToolAsync(toolName, arguments, cancellationToken: cancellationToken).AsTask();
+        string operation,
+        Dictionary<string, object?>? extraParameters = null,
+        CancellationToken cancellationToken = default)
+    {
+        var request = new Dictionary<string, object?> { ["operation"] = operation };
+        // Merge any operation-specific parameters (e.g., query, maxRows, connectionString).
+        if (extraParameters is not null)
+        {
+            foreach (var kvp in extraParameters)
+            {
+                request[kvp.Key] = kvp.Value;
+            }
+        }
+
+        // Power BI Modeling MCP expects all arguments wrapped under a top-level "request" key.
+        var result = await _mcpClient.CallToolAsync(
+            toolName,
+            new Dictionary<string, object?> { ["request"] = request },
+            cancellationToken: cancellationToken);
+        // Extract and combine all text blocks from the MCP response content.
+        return string.Join("\n", result.Content
+            .OfType<TextContentBlock>()
+            .Select(c => c.Text));
+    }
 
     /// <summary>
     /// Closes the connection to the Power BI Modeling MCP server.
