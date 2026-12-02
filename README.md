@@ -82,6 +82,9 @@ Measured on the same `Penguins.pbix` model against the naive Power BI MCP baseli
 3. **Embedded CSV extraction:** `PowerBiMCPSession` unwraps `EmbeddedResourceBlock` responses into pure CSV instead of forwarding bulky MCP JSON metadata envelopes.
 4. **Stateless by design:** Each question runs independently with clean context so input tokens stay flat across turns
 
+## Project structure
+
+```text
 token-efficient-powerbi-mcp/
 ├── README.md
 ├── .env.example                 # ENDPOINT, API_KEY, MODEL, FAST_MODEL, POWERBI_MCP_PATH
@@ -93,6 +96,7 @@ token-efficient-powerbi-mcp/
 │   ├── PowerBiAgent.Workflows/  # NaturalLanguageQueryWorkflow (later Audit, Compliance, Refactoring, Perf)
 │   └── PowerBiAgent.Cli/        # Program.cs, ConsolePrinter.cs, Commands/NaturalLanguageQueryCommand.cs
 └── tests/                       # Planned: unit tests + golden NL->DAX evals
+```
 
 ## Getting started
 ### Prerequisites
