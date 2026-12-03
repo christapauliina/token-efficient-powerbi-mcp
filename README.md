@@ -2,7 +2,7 @@
 
 **Token-efficient agentic workflow for Power BI (.NET 10)**
 
-A modular .NET agent that queries, audits and safely evolves Power BI semantic models (`.pbix`) through the **Power BI Modeling MCP** server. It is built with production principles: read-only by default, verifiable numbers, hard cost caps, and measured token usage.
+A modular .NET agent that queries, audits and safely evolves Power BI semantic models (`.pbix`) through the **Power BI Modeling MCP** server. It is built with production principles: read-only by default, verifiable numbers, hard execution guardrails, and measured token usage.
 
 > Headline result (Phase 1 measured): on Penguins.pbix, the naive Power BI MCP setup used 12,631 tokens for a plain greeting and 95,544 tokens for a single data question. This optimized architecture brings those down to 393 tokens (-96.9%) and 2,228 tokens (-97.7%, 43× fewer).
 
@@ -14,7 +14,7 @@ Handing an LLM the raw MCP tool list is expensive, noisy and risky. This project
 |---|---|
 | **Read-only by default** | A C# wrapper blocks write calls. It does not rely on the system prompt. |
 | **No hallucinated numbers + transparency** | Numbers come only from real DAX executions. The executed DAX is always shown (audit trail). |
-| **Cost and loop caps** | Hard-coded `MaxIterations` and token budget (`BudgetGuard`). |
+| **Execution and payload caps** | Hard-coded iteration, row, timeout, and response-length guardrails in C#. |
 | **Deterministic first** | Schema extraction, rule checks and baselines run in C# with 0 tokens. |
 | **Light evals** | Golden questions measure correctness and token usage after every change. |
 
@@ -26,7 +26,6 @@ flowchart LR
     W --> T[Tools: thin AIFunction facades]
     W --> C[Core]
     C --> S[SchemaExtractor -> ModelSnapshot]
-    C --> B[UsageTracker + BudgetGuard]
     C --> F[IChatClient factory / model tiering]
     T --> M[McpClient]
     M --> P[Power BI Modeling MCP]
@@ -39,7 +38,7 @@ Each phase builds on the same core without rewrites.
 
 | Phase | Workflow | Mode | Status |
 |---|---|---|---|
-| 0 | **Foundation**: Foundation: PowerBiMCPSession, SchemaExtractor, ModelSnapshot, ClientFactory (model tiering) | Read | Done |
+| 0 | **Foundation**: `PowerBiMCPSession`, `SchemaExtractor`, `ModelSnapshot`, `ClientFactory` (model tiering) | Read | Done |
 | 1 | **Natural language** → verified DAX with self-correction loop (max 3 attempts, max 30 rows, 15s timeout) | Read | Done |
 | 2 | **Model health & relationship audit**: C# rules (0 tokens) + LLM analyst (1–2 calls), `AuditReport` | Read | Planned |
 | 3 | **BI guideline compliance** (policy grounding / light RAG, rubric-based) | Read | Planned |
@@ -49,7 +48,7 @@ Each phase builds on the same core without rewrites.
 ### Phase 0 — Foundation
 - `McpClient` connection to Power BI Modeling MCP.
 - **Deterministic Schema Extractor**: tables, columns, measures and relationships fetched in C# (0 tokens) and pruned into a compact `ModelSnapshot`.
-- **Telemetry & Budget Guard**: tokens, iterations and estimated cost per run.
+- **Token & execution telemetry**: tracks input, output, and reasoning tokens plus DAX execution attempts per run.
 - **Model tiering**: `IChatClient` factory (cheap mini model for dev, larger model for hard reasoning).
 
 ### Phase 1 — NL → Verified DAX (first release)
@@ -94,7 +93,7 @@ token-efficient-powerbi-mcp/
 │   ├── PowerBiAgent.Core/       # ClientFactory, PowerBiMCPSession, ModelSnapshot, SchemaExtractor
 │   ├── PowerBiAgent.Tools/      # Thin AIFunction facades (DaxQueryTool; later WriteTools + HITL)
 │   ├── PowerBiAgent.Workflows/  # NaturalLanguageQueryWorkflow (later Audit, Compliance, Refactoring, Perf)
-│   └── PowerBiAgent.Cli/        # Program.cs, ConsolePrinter.cs, Commands/NaturalLanguageQueryCommand.cs
+│   └── PowerBiAgent.Cli/        # Program.cs, ConsolePrinter.cs, NaturalLanguageQueryCommand.cs
 └── tests/                       # Planned: unit tests + golden NL->DAX evals
 ```
 

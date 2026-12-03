@@ -49,7 +49,7 @@ public sealed class DaxQueryTool
     public AIFunction AsAIFunction() => AIFunctionFactory.Create(
        RunDaxQueryAsync,
        name: "run_dax_query",
-       description: $"Executes a read-only DAX EVALUATE query against the connected Power BI semantic model and returns up to {_maxRows} rows as JSON. If the DAX has an error, returns the error message so you can fix and retry.");
+       description: $"Executes a read-only DAX EVALUATE query against the connected Power BI semantic model and returns up to {_maxRows} rows as CSV. If the DAX has an error, returns the error message so you can fix and retry.");
 
     private async Task<string> RunDaxQueryAsync(
         [Description("A valid DAX query starting with EVALUATE (or DEFINE ... EVALUATE).")] string daxQuery)
